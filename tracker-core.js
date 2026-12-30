@@ -1,6 +1,6 @@
 (function(root){
 'use strict';
-const sections={flights:'flight',stays:'stay',transfers:'transfer',experiences:'experience',golf:'golf',days:'day',extras:'extra',advice:'advice'};
+const sections={cruises:'cruise',flights:'flight',stays:'stay',transfers:'transfer',experiences:'experience',golf:'golf',days:'day',extras:'extra',advice:'advice'};
 const clone=x=>JSON.parse(JSON.stringify(x));
 const cents=v=>v===''||v==null?null:(Number.isFinite(Number(v))?Math.round(Number(v)*100):null);
 function amount(v){
@@ -38,7 +38,7 @@ function parse(text,file='quote.json',hash=''){
    const description=Object.entries(raw).filter(([k,v])=>typeof v==='string'&&v&&!/image|gallery|photo|baseCost|markup|costBasis|costQuantity|entryId|Visibility|website|pricingTreatment|SellingPrice|PriceTreatment/i.test(k)).map(([k,v])=>`${k}: ${v}`).join('\n');
    const id=raw.entryId||path;
    if(known.has(id))throw Error(`Duplicate entry ID: ${id}`);known.add(id);
-   const title=raw.hotel||raw.name||raw.title||[raw.direction,raw.airline,raw.flightNumber].filter(Boolean).join(' · ')||[raw.transport,raw.from,raw.to].filter(Boolean).join(' → ')||path;
+   const title=raw.hotel||raw.name||raw.title||raw.ship||[raw.direction,raw.airline,raw.flightNumber].filter(Boolean).join(' · ')||[raw.transport,raw.from,raw.to].filter(Boolean).join(' → ')||path;
    const textCurrency=String(textual||'').match(/\b(GBP|EUR|USD|JPY|CHF|AUD|CAD)\b/i)?.[1]?.toUpperCase()||(/£/.test(textual||'')?'GBP':/€/.test(textual||'')?'EUR':null);
    const rawCurrency=String(raw.currency||textCurrency||currency).toUpperCase();
    if(textCurrency&&base!==null&&textCurrency!==currency){total=null;warnings.push(`${path}: base cost currency and textual currency conflict; total needs review`);}
